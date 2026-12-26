@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8
+pyflakes>=3
+Pillow>=10                  # only to regenerate the favicon, screenshots and GIF (scripts/make_docs_assets.py)

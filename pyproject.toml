@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tyche"
+version = "1.0.0"
+description = "Probabilistic outcome estimation for coin flips and dice throws from video"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=1.26",
+  "opencv-python>=4.8",
+  "PySide6-Essentials>=6.6",
+  "pyqtgraph>=0.13",
+  "torch>=2.2",
+]
+
+[project.urls]
+Homepage = "https://mohamedayoub97.github.io/tyche/"
+Repository = "https://github.com/mohamedayoub97/tyche"
+
+[project.scripts]
+tyche = "tyche.app:main"
+
+[tool.setuptools.packages.find]
+include = ["tyche*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

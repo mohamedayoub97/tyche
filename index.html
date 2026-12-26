@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tyché — outcome estimation for coin flips and dice throws</title>
+  <meta name="description" content="Tyché tracks a coin flip or dice throw in video, estimates the physics, reads the resting face and reports an honest probability. Open-source desktop application (Python, PyTorch, OpenCV, Qt).">
+  <meta name="theme-color" content="#0A1424">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://mohamedayoub97.github.io/tyche/">
+  <meta property="og:title" content="Tyché">
+  <meta property="og:description" content="Probabilistic outcome estimation for coin flips and dice throws from video.">
+  <meta property="og:image" content="assets/images/analysis_dice.png">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#top" aria-label="Tyché, top of page"><img src="assets/favicon.svg" alt="" width="28" height="28"><span>Tyché</span></a>
+  <nav aria-label="Main">
+    <a href="#features">Features</a><a href="#how">How it works</a><a href="#screens">Screenshots</a><a href="#status">Status</a><a href="#install">Install</a>
+    <a class="gh" href="https://github.com/mohamedayoub97/tyche">Repository</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-text">
+    <p class="eyebrow">Open-source desktop application</p>
+    <h1>How predictable is a toss, really?</h1>
+    <p class="lead">Tyché watches a coin flip or dice throw, live or in a video cut before the end, tracks it, estimates the physics, reads the face that comes to rest, and returns a probability, or tells you it cannot know.</p>
+    <p class="cta"><a class="btn primary" href="#install">Install</a><a class="btn" href="#screens">See it running</a><a class="btn gh" href="https://github.com/mohamedayoub97/tyche">GitHub repository</a></p>
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>Local</strong><span>no cloud, no account</span></li>
+      <li><strong>Honest</strong><span>flags what it cannot resolve</span></li>
+      <li><strong>Learns</strong><span>from outcomes you confirm</span></li>
+    </ul>
+  </div>
+  <figure class="hero-media">
+    <img src="assets/images/models.gif" alt="The photo-textured 3D gold coin flipping and the 3D ivory die turning in Tyché" width="630" height="315">
+    <figcaption>The two 3D models, drawn by the application without OpenGL.</figcaption>
+  </figure>
+</section>
+
+<section id="features" class="reveal">
+  <h2>What it does</h2>
+  <div class="grid">
+    <article><h3>Tracking that survives a hand-held phone</h3><p>A colour model is learned from the first frames (CIE-Lab) and global camera shake is cancelled, so a moving camera does not break the speed and rest estimates.</p></article>
+    <article><h3>Dice</h3><p>Pips of the resting face are counted at full resolution and fused with a CNN; a Markov model handles tumbles that remain when the clip is cut.</p></article>
+    <article><h3>Coins</h3><p>Side-on: a Bayesian posterior over spin rate, axis and direction. Hand-held from above: the resting face is matched against photos of your own coin.</p></article>
+    <article><h3>Four networks, one verdict</h3><p>Frame CNN, GRU, temporal CNN and a kinematic network are pooled by a learned layer; their disagreement is shown as uncertainty.</p></article>
+    <article><h3>Learns without forgetting</h3><p>Confirmed trials are split per experiment, mixed with replayed samples, and a new model is promoted only if it wins on held-out data. Every version is kept.</p></article>
+    <article><h3>Measured, never invented</h3><p>Accuracy, F1, confusion matrix, calibration, latency and FPS are computed from stored predictions and confirmed outcomes.</p></article>
+  </div>
+</section>
+
+<section id="how" class="reveal">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><span>1</span><div><h3>Track</h3><p>Detect the object, gate it with a Kalman filter, compensate camera motion, and measure centroid, size, silhouette, shading and a 64×64 crop per frame.</p></div></li>
+    <li><span>2</span><div><h3>Estimate</h3><p>Fit the ballistic arc (gravity gives the scale and the landing time), run the coin posterior or the dice tumble model, and read face evidence.</p></div></li>
+    <li><span>3</span><div><h3>Combine</h3><p>Pool the components with learned weights and temperature scaling; raise the <em>uncertain</em> flag with explicit reasons when evidence is weak.</p></div></li>
+    <li><span>4</span><div><h3>Confirm and learn</h3><p>You press the actual result; the trial joins your dataset and feeds controlled, validated retraining.</p></div></li>
+  </ol>
+</section>
+
+<section id="screens" class="reveal">
+  <h2>Screenshots</h2>
+  <p class="note">Real screenshots of the application analysing <strong>synthetic</strong> clips rendered by the project's simulator. No private footage.</p>
+  <div class="shots">
+    <figure><button type="button" data-zoom="assets/images/analysis_dice.png"><img loading="lazy" src="assets/images/analysis_dice.png" alt="Analysis page for a dice clip: tracked video, 3D ivory die, probability bars and timeline" width="1713" height="900"></button><figcaption>Dice: tracked clip, 3D die with the estimated upper face, probabilities, prediction timeline.</figcaption></figure>
+    <figure><button type="button" data-zoom="assets/images/analysis_coin_side.png"><img loading="lazy" src="assets/images/analysis_coin_side.png" alt="Analysis page for a side-on coin clip cut during the flight, flagged uncertain" width="1713" height="900"></button><figcaption>Coin cut during the flight: the estimate stays close to 50 % and is flagged uncertain.</figcaption></figure>
+    <figure><button type="button" data-zoom="assets/images/performance.png"><img loading="lazy" src="assets/images/performance.png" alt="Performance page: measured accuracy, confusion matrix, reliability plot" width="1713" height="900"></button><figcaption>Performance: only measured numbers, with the small-sample warning.</figcaption></figure>
+    <figure><button type="button" data-zoom="assets/images/training.png"><img loading="lazy" src="assets/images/training.png" alt="Training page with retraining controls, log and model versions" width="1713" height="900"></button><figcaption>Training: controlled fine-tuning, history and model versions with rollback.</figcaption></figure>
+  </div>
+  <dialog id="zoom"><form method="dialog"><button class="close" aria-label="Close">Close</button></form><img alt="Enlarged screenshot"></dialog>
+</section>
+
+<section id="status" class="reveal">
+  <h2>Honest status</h2>
+  <div class="status">
+    <p>The networks are pre-trained on <strong>simulated physics only</strong> and are not validated on a real dataset. On the simulated hold-out the temporal networks are near chance for coins. What has been checked on real hand-held phone clips (not distributed):</p>
+    <table>
+      <thead><tr><th>Clips</th><th>Outcome</th></tr></thead>
+      <tbody>
+        <tr><td>2 dice clips, 31 and 42 fps</td><td>both resting faces read correctly (1 and 2)</td></tr>
+        <tr><td>6 coin clips, 60 fps, top view</td><td>4 read and correct, 2 reported undecided (landed coin too small or blurred)</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Tiny samples, checked by eye. A live camera, Windows and macOS were not tested. Details in the <a href="https://github.com/mohamedayoub97/tyche/blob/main/docs/testing.md">testing notes</a>.</p>
+  </div>
+</section>
+
+<section id="install" class="reveal">
+  <h2>Install and run</h2>
+  <p>Python 3.10+ (tested on 3.12). About 2 GB for PyTorch; install the CPU-only wheel if you have no NVIDIA GPU.</p>
+  <div class="tabs" role="tablist" aria-label="Operating system">
+    <button role="tab" aria-selected="true" data-os="unix">Linux / macOS</button><button role="tab" aria-selected="false" data-os="win">Windows</button>
+  </div>
+  <div class="code" data-panel="unix"><button class="copy" type="button">Copy</button><pre><code>git clone https://github.com/mohamedayoub97/tyche.git
+cd tyche
+python -m venv .venv
+source .venv/bin/activate
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+python main.py</code></pre></div>
+  <div class="code" data-panel="win"><button class="copy" type="button">Copy</button><pre><code>git clone https://github.com/mohamedayoub97/tyche.git
+cd tyche
+python -m venv .venv
+.venv\Scripts\activate
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+python main.py</code></pre></div>
+  <p>No camera? Render a synthetic clip and open it:</p>
+  <div class="code"><button class="copy" type="button">Copy</button><pre><code>python -m scripts.make_test_clip coin test.mp4 --seed 3 --fps 240 --cut 0.6
+python examples/analyze_clip.py examples/sample_dice.mp4 --mode dice</code></pre></div>
+</section>
+
+<section id="stack" class="reveal">
+  <h2>Technology</h2>
+  <ul class="chips"><li>Python</li><li>PySide6 (Qt)</li><li>PyTorch</li><li>OpenCV + SIFT</li><li>NumPy</li><li>pyqtgraph</li><li>SQLite</li></ul>
+</section>
+</main>
+
+<footer>
+  <p>Tyché is released under the <a href="https://github.com/mohamedayoub97/tyche/blob/main/LICENSE">MIT licence</a>. Contributions are welcome: <a href="https://github.com/mohamedayoub97/tyche/blob/main/CONTRIBUTING.md">contributing guide</a>, <a href="https://github.com/mohamedayoub97/tyche/blob/main/CHANGELOG.md">changelog</a>, <a href="https://github.com/mohamedayoub97/tyche/blob/main/docs/architecture.md">architecture</a>, <a href="https://github.com/mohamedayoub97/tyche/blob/main/docs/references.md">references</a>.</p>
+  <p class="small">Image assets and their provenance: <a href="https://github.com/mohamedayoub97/tyche/blob/main/docs/assets-and-licenses.md">assets and licences</a>.</p>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

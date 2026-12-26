@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Tyché runtime data (trials, clips, database, caches) and private test footage
+data/
+tests/videos/*.mp4
+tests/videos/*.mov
+*.sqlite
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,6 @@
+# Runtime dependencies of Tyché (tested with Python 3.12; Python >= 3.10 is expected to work).
+numpy>=1.26
+opencv-python>=4.8          # SIFT is part of the main OpenCV build since 4.4
+PySide6-Essentials>=6.6
+pyqtgraph>=0.13
+torch>=2.2                  # CPU is enough; see README for the smaller CPU-only wheel
